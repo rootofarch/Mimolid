@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/hero-tr.webp" alt="Mimolid: MacBook'un için Mac mini tarzı mod. Kapak kapalı, ekran yok, ağdan hâlâ erişilebilir."></p>
 <h1 align="center">Mimolid</h1>
 <p align="center">MacBook'un için Mac mini tarzı mod: kapak kapalı, ekran yok, ağdan hâlâ erişilebilir.</p>
-<p align="center"><a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip"><b>Apple silicon için indir</b></a> · <a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip">Intel veya evrensel</a> · <a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip"><b>Apple silicon için indir</b></a> · <a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip">Intel veya evrensel</a> · <a href="https://rootofarch.github.io/Mimolid/">Web sitesi</a> · <a href="README.md">English</a></p>
 
 ## Ne işe yarar?
 
@@ -132,7 +132,7 @@ Betik, Apple silicon ve Intel için tek bir uygulama üretir. Kendi derlediğin 
 | --- | --- |
 | `Sources/main.swift` | Uygulamanın tamamı |
 | `Resources/` | Simge, çeviriler ve `Info.plist` |
-| `docs/` | README görselleri ve onları çizen betik |
+| `docs/` | Web sitesi, README görselleri ve onları çizen betik |
 | `build.sh` | Derleme ve paketleme |
 | `.github/workflows/build.yml` | GitHub'da otomatik derleme ve sürüm yayınlama |
 

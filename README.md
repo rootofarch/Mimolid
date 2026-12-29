@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/hero-en.webp" alt="Mimolid: Mac mini-style mode for your MacBook. Lid closed, no screen, still on your network."></p>
 <h1 align="center">Mimolid</h1>
 <p align="center">Mac mini-style mode for your MacBook: lid closed, no screen, still reachable on your network.</p>
-<p align="center"><a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip"><b>Download for Apple silicon</b></a> · <a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip">Intel or universal</a> · <a href="README.tr.md">Türkçe</a></p>
+<p align="center"><a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip"><b>Download for Apple silicon</b></a> · <a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip">Intel or universal</a> · <a href="https://rootofarch.github.io/Mimolid/">Website</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ## What it does
 
@@ -132,7 +132,7 @@ The script produces one app for both Apple silicon and Intel. An app you built y
 | --- | --- |
 | `Sources/main.swift` | The whole app |
 | `Resources/` | Icon, translations and `Info.plist` |
-| `docs/` | README images and the script that draws them |
+| `docs/` | Website, README images and the script that draws them |
 | `build.sh` | Build and packaging |
 | `.github/workflows/build.yml` | Automatic builds and releases on GitHub |
 

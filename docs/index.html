@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimolid: Mac mini-style mode for your MacBook</title>
+<meta name="description" content="Free, open source macOS menu bar app that keeps your MacBook running with the lid closed and reachable over SSH and Screen Sharing.">
+<link rel="canonical" href="https://rootofarch.github.io/Mimolid/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mimolid: Mac mini-style mode for your MacBook">
+<meta property="og:description" content="Close the lid. Keep it running. Free and open source.">
+<meta property="og:url" content="https://rootofarch.github.io/Mimolid/">
+<meta property="og:image" content="https://rootofarch.github.io/Mimolid/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#eceff6;--panel:#fff;--ink:#151a35;--soft:#545b78;--line:#cfd5e4;--act:#3450c4;--act-ink:#fff;--led:#12804a;--metal:#c3cadb;--metal2:#8e97b0;--off:#7b829b}
+@media(prefers-color-scheme:dark){:root{--bg:#11152b;--panel:#1a2042;--ink:#eef0fa;--soft:#a9b1d2;--line:#313962;--act:#8ea3ff;--act-ink:#11152b;--led:#3bdc87;--metal:#d5daea;--metal2:#8e97b8;--off:#8189ab}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--act)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--act);outline-offset:3px;border-radius:8px}
+header{display:flex;align-items:center;gap:10px;padding:20px 0}
+header img{width:36px;height:36px}
+header b{font-size:19px;margin-right:auto}
+header a{color:var(--ink);text-decoration:none;padding:8px 6px}
+header a:hover{text-decoration:underline}
+.lang{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.04;letter-spacing:-.035em;margin:44px 0 18px;max-width:12em;text-wrap:balance}
+h2{font-size:clamp(27px,4vw,36px);line-height:1.15;letter-spacing:-.022em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px}
+p{margin:0 0 16px;max-width:62ch}
+.lead{font-size:20px;color:var(--soft);max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:11px;font-weight:600;text-decoration:none;border:1.5px solid var(--act);background:var(--act);color:var(--act-ink)}
+.btn.alt{background:none;color:var(--act)}
+.btn:hover{filter:brightness(1.08)}
+.note{font-size:15px;color:var(--soft)}
+.demo{margin:44px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}
+.demo svg{width:100%;height:auto;display:block}
+#lid{transform-origin:412px 226px;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.shut #lid{transform:rotate(-107deg)}
+#wave{transition:opacity .4s .3s}
+.asleep #wave{opacity:0}
+#led{fill:var(--led);transition:fill .3s}
+.asleep #led{fill:var(--off)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.ctl button{font:inherit;font-size:16px;font-weight:600;cursor:pointer;border-radius:10px;padding:10px 16px;border:1.5px solid var(--line);background:none;color:var(--ink)}
+.ctl button[aria-pressed=true]{border-color:var(--act);background:var(--act);color:var(--act-ink)}
+.svc{list-style:none;padding:0;margin:0}
+.svc li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:9px 0}
+.svc span:last-child{font-weight:600;color:var(--led)}
+.asleep .svc span:last-child{color:var(--off)}
+#say{min-height:3.2em;margin:14px 0 0;color:var(--soft);font-size:16px}
+section{padding:84px 0 0}
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+.two img{width:100%;height:auto;border-radius:14px;display:block}
+.cap{font-size:14px;color:var(--soft);margin:10px 0 0}
+dl{margin:22px 0 0}
+dt{font-weight:650;margin-top:16px}
+dd{margin:2px 0 0;color:var(--soft)}
+ol{padding-left:1.3em;margin:20px 0}
+ol li{margin-bottom:12px;padding-left:6px;max-width:62ch}
+pre{background:#151a35;color:#e8ebfa;border-radius:12px;padding:18px 20px;overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:18px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:26px 0 44px;color:var(--soft);font-size:15px}
+@media(max-width:760px){.demo,.two{grid-template-columns:minmax(0,1fr)}.demo{padding:18px}section{padding-top:64px}h1{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <img src="icon.png" alt=""><b>Mimolid</b>
+  <a href="https://github.com/rootofarch/Mimolid">GitHub</a>
+  <button class="lang" id="lang" type="button" lang="tr">Türkçe</button>
+</header>
+<main>
+  <h1 data-t="h1">Close the lid. Keep it running.</h1>
+  <p class="lead" data-t="lead">Mimolid gives your MacBook a Mac mini-style mode: no screen, lid shut, still working and still answering on your network. Turn it off and your Mac sleeps like it always did.</p>
+  <div class="cta">
+    <a class="btn" href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip" data-t="dl">Download for Apple silicon</a>
+    <a class="btn alt" href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip" data-t="dl2">Download for Intel</a>
+  </div>
+  <p class="note" data-t="req">Free and open source. Requires macOS 13 or later.</p>
+
+  <div class="demo" id="demo">
+    <svg viewBox="140 0 345 275" role="img" aria-labelledby="svgt">
+      <title id="svgt" data-t="svg">A MacBook seen from the side, with a lid that opens and closes</title>
+      <g id="wave" fill="none" stroke="var(--act)" stroke-width="7" stroke-linecap="round" transform="translate(48 14)">
+        <path d="M219 150a40 40 0 0 1 52 0"/><path d="M193 121a80 80 0 0 1 104 0" opacity=".65"/><path d="M167 92a120 120 0 0 1 156 0" opacity=".35"/>
+      </g>
+      <g id="lid"><rect x="408" y="2" width="13" height="226" rx="6" fill="var(--metal)" transform="rotate(17 412 226)"/></g>
+      <rect x="184" y="231" width="232" height="20" rx="8" fill="var(--metal2)"/>
+      <circle id="led" cx="204" cy="241" r="4.500"/>
+      <path d="M414 241h76" stroke="var(--metal2)" stroke-width="5"/>
+      <path d="M150 257h300" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="ctl">
+        <button type="button" id="mode" aria-pressed="true" data-t="mode">Mimolid mode</button>
+        <button type="button" id="lidb" aria-pressed="false" data-t="close">Close the lid</button>
+      </div>
+      <ul class="svc">
+        <li><span>SSH</span><span class="st"></span></li>
+        <li><span data-t="scr">Screen Sharing</span><span class="st"></span></li>
+        <li><span data-t="fil">File Sharing</span><span class="st"></span></li>
+        <li><span data-t="own">Your own servers</span><span class="st"></span></li>
+      </ul>
+      <p id="say" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section class="two">
+    <div>
+      <h2 data-t="h2a">Reach it from your other devices</h2>
+      <p data-t="pa">The Mac stays fully awake, so whatever you already share keeps answering on your local network. The menu shows what is on and copies the address for you.</p>
+      <p data-t="pa2">Mimolid never turns sharing on by itself and does not open your Mac to the internet. From outside your home, use a VPN such as Tailscale.</p>
+    </div>
+    <div><img src="access-en.webp" data-img="access" width="1446" height="1224" loading="lazy" alt="The access menu with SSH, Screen Sharing and File Sharing"><p class="cap" data-t="cap">Illustration. The real menus use the macOS look.</p></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2 data-t="h2b">You decide when it stops</h2>
+      <dl>
+        <dt data-t="t1">For days, or with no limit</dt><dd data-t="d1">Right-click to turn it on or off. Left-click to choose from 1 to 365 days.</dd>
+        <dt data-t="t2">Only while charging</dt><dd data-t="d2">On by default. Unplug the charger and normal sleep returns after a minute.</dd>
+        <dt data-t="t3">Low-battery cutoff</dt><dd data-t="d3">If you do run it on battery, it stops at the level you choose.</dd>
+        <dt data-t="t4">Pause when hot</dt><dd data-t="d4">If macOS reports critical heat, the Mac is allowed to sleep.</dd>
+      </dl>
+    </div>
+    <div><img src="settings-en.webp" data-img="settings" width="1750" height="1180" loading="lazy" alt="The settings menu with charging, battery and heat options"><p class="cap" data-t="cap">Illustration. The real menus use the macOS look.</p></div>
+  </section>
+
+  <section id="install">
+    <h2 data-t="h2c">Install</h2>
+    <ol>
+      <li data-t="i1">Download and unzip the app, then move it to Applications.</li>
+      <li data-t="i2">Open it. The app is not notarized by Apple, so macOS blocks the first launch. Go to System Settings > Privacy &amp; Security and choose Open Anyway.</li>
+      <li data-t="i3">Right-click the icon in the menu bar. The first time, macOS asks for your password, or for your fingerprint if Touch ID for sudo is on. It allows two commands only: sleep off and sleep on.</li>
+    </ol>
+    <p class="note" data-t="warn">Do not put the Mac in a bag while the mode is on. It needs airflow.</p>
+  </section>
+
+  <section>
+    <h2 data-t="h2d">Read it, build it, improve it</h2>
+    <p data-t="pd">Mimolid is MIT licensed, and all of its code is in one Swift file. It collects no data. Building it takes Apple's Command Line Tools, not the full Xcode.</p>
+<pre><code>git clone https://github.com/rootofarch/Mimolid.git
+cd Mimolid
+./build.sh</code></pre>
+    <div class="cta">
+      <a class="btn alt" href="https://github.com/rootofarch/Mimolid" data-t="src">View the source</a>
+      <a class="btn alt" href="https://github.com/rootofarch/Mimolid/issues" data-t="iss">Report a bug or suggest an idea</a>
+    </div>
+  </section>
+</main>
+<footer data-t="foot">Mimolid is not affiliated with Apple. Mac, Mac mini, MacBook and Touch ID are trademarks of Apple Inc.</footer>
+</div>
+<script>
+const TR={h1:"Kapağı kapat. Çalışmaya devam etsin.",lead:"Mimolid, MacBook'una Mac mini tarzı bir mod ekler: ekran yok, kapak kapalı, ama hâlâ çalışıyor ve ağında cevap veriyor. Modu kapatınca Mac'in her zamanki gibi uyur.",dl:"Apple silicon için indir",dl2:"Intel için indir",req:"Ücretsiz ve açık kaynak. macOS 13 veya üzeri gerekir.",svg:"Yandan görünen, kapağı açılıp kapanan bir MacBook",mode:"Mimolid modu",scr:"Ekran paylaşma",fil:"Dosya paylaşma",own:"Kendi sunucuların",h2a:"Diğer cihazlarından eriş",pa:"Mac tamamen uyanık kalır, bu yüzden zaten paylaştığın her şey yerel ağda cevap vermeye devam eder. Menü neyin açık olduğunu gösterir ve adresi senin için kopyalar.",pa2:"Mimolid paylaşımı kendiliğinden açmaz ve Mac'ini internete açmaz. Ev dışından bağlanmak için Tailscale gibi bir VPN kullan.",cap:"Temsili görsel. Gerçek menüler macOS görünümündedir.",h2b:"Ne zaman duracağına sen karar ver",t1:"Günlerce veya süresiz",d1:"Açıp kapatmak için sağ tıkla. 1 ile 365 gün arası seçmek için sol tıkla.",t2:"Yalnızca şarjdayken",d2:"Varsayılan olarak açık. Şarjdan çekince bir dakika sonra normal uykuya dönülür.",t3:"Düşük pil sınırı",d3:"Pille çalıştırırsan seçtiğin seviyede durur.",t4:"Isınınca duraklat",d4:"macOS kritik ısı bildirirse Mac'in uyumasına izin verilir.",h2c:"Kurulum",i1:"Uygulamayı indir, zip'i aç ve Uygulamalar klasörüne taşı.",i2:"Uygulamayı aç. Apple onaylı (notarized) olmadığı için macOS ilk açılışı engeller. Sistem Ayarları > Gizlilik ve Güvenlik'e gidip Yine de Aç'ı seç.",i3:"Menü çubuğundaki simgeye sağ tıkla. İlk seferde macOS parolanı ister, sudo için Touch ID açıksa parmak izin yeter. Bu izin yalnızca iki komutu kapsar: uykuyu kapat ve uykuyu aç.",warn:"Mod açıkken Mac'i çantaya koyma. Havalanması gerekir.",h2d:"Oku, derle, geliştir",pd:"Mimolid MIT lisanslıdır ve bütün kodu tek bir Swift dosyasındadır. Veri toplamaz. Derlemek için Xcode'un tamamı değil, Apple'ın Komut Satırı Araçları yeterlidir.",src:"Kaynak kodunu gör",iss:"Hata bildir veya fikir öner",foot:"Mimolid, Apple ile bağlantılı değildir. Mac, Mac mini, MacBook ve Touch ID, Apple Inc.'in ticari markalarıdır.",access:"SSH, ekran ve dosya paylaşmayı gösteren erişim menüsü",settings:"Şarj, pil ve ısı seçeneklerini gösteren ayarlar menüsü",title:"Mimolid: MacBook'un için Mac mini tarzı mod"};
+const UI={en:{close:"Close the lid",open:"Open the lid",on:"Answering",off:"No answer",s:["Lid open. Everything works as usual.","Lid closed, mode on. Work continues and services answer.","Lid closed, mode off. The Mac sleeps and nothing answers."]},
+tr:{close:"Kapağı kapat",open:"Kapağı aç",on:"Cevap veriyor",off:"Cevap yok",s:["Kapak açık. Her şey her zamanki gibi çalışıyor.","Kapak kapalı, mod açık. İşler sürüyor ve servisler cevap veriyor.","Kapak kapalı, mod kapalı. Mac uyuyor ve hiçbir şey cevap vermiyor."]}};
+const $=i=>document.getElementById(i),EN={title:document.title};
+document.querySelectorAll("[data-t]").forEach(e=>EN[e.dataset.t]=e.textContent);
+document.querySelectorAll("[data-img]").forEach(e=>EN[e.dataset.img]=e.alt);
+let lang="en",mode=true,shut=false;
+function draw(){
+  const u=UI[lang],sleep=shut&&!mode;
+  $("demo").classList.toggle("shut",shut);$("demo").classList.toggle("asleep",sleep);
+  $("mode").setAttribute("aria-pressed",mode);$("lidb").textContent=shut?u.open:u.close;$("lidb").removeAttribute("aria-pressed");
+  document.querySelectorAll(".st").forEach(e=>e.textContent=sleep?u.off:u.on);
+  $("say").textContent=u.s[shut?(mode?1:2):0];
+}
+function setLang(l){
+  lang=l;const d=l==="tr"?TR:EN;document.documentElement.lang=l;document.title=d.title;
+  document.querySelectorAll("[data-t]").forEach(e=>{if(d[e.dataset.t])e.textContent=d[e.dataset.t]});
+  document.querySelectorAll("[data-img]").forEach(e=>{e.src=e.dataset.img+"-"+l+".webp";e.alt=d[e.dataset.img]});
+  $("lang").textContent=l==="tr"?"English":"Türkçe";$("lang").lang=l==="tr"?"en":"tr";draw();
+}
+$("mode").onclick=()=>{mode=!mode;draw()};
+$("lidb").onclick=()=>{shut=!shut;draw()};
+$("lang").onclick=()=>{const l=lang==="tr"?"en":"tr";try{localStorage.setItem("lang",l)}catch(e){}setLang(l)};
+let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+setLang(saved||((navigator.language||"").toLowerCase().startsWith("tr")?"tr":"en"));
+</script>
+</body>
+</html>
