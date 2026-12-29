@@ -102,10 +102,22 @@ Requires macOS 13 or later. **You do not need to build it yourself.**
    - Apple silicon (M1 or later): [Mimolid-arm64.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip)
    - Intel, or if you are not sure: [Mimolid.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip), which works on both
 2. Move `Mimolid.app` to Applications and open it.
-3. The app is not notarized by Apple, so macOS blocks the first launch. Go to **System Settings > Privacy & Security > Open Anyway**.
+3. macOS blocks the first launch. Allow it once as described in [If macOS blocks the app](#if-macos-blocks-the-app).
 4. Approve once when you first turn the mode on. If Touch ID for `sudo` is enabled on your Mac, your fingerprint is enough. Otherwise macOS asks for your password. After that, nothing is asked again. See [Permissions](#permissions).
 
 To have it start automatically, choose **Start at Login** in the menu.
+
+### If macOS blocks the app
+
+> Apple could not verify “Mimolid” is free of malware that may harm your Mac or compromise your privacy.
+
+This message means that Apple has not checked the app, not that malware was found. Mimolid is not notarized, which requires a paid Apple developer membership.
+
+1. In the warning, click **Done**. Do not click **Move to Trash**.
+2. Open **System Settings > Privacy & Security** and scroll to the bottom.
+3. Next to the message about Mimolid, click **Open Anyway**, then confirm with your password or fingerprint.
+
+If you do not see the button, try to open the app again, then go back to Settings. You do this once for each version you download. If you would rather not allow it, [build the app yourself](#build-from-source).
 
 ## Build from source
 

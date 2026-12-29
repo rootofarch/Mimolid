@@ -102,10 +102,22 @@ macOS 13 veya üzeri gerekir. **Kullanmak için derlemen gerekmez.**
    - Apple silicon (M1 ve sonrası): [Mimolid-arm64.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip)
    - Intel veya emin değilsen: [Mimolid.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip), ikisinde de çalışır
 2. `Mimolid.app` dosyasını Uygulamalar klasörüne taşı ve aç.
-3. Uygulama Apple onaylı (notarized) olmadığı için macOS ilk açılışı engeller. **Sistem Ayarları > Gizlilik ve Güvenlik > Yine de Aç**'ı seç.
+3. macOS ilk açılışı engeller. [macOS uygulamayı engellerse](#macos-uygulamayı-engellerse) bölümündeki gibi bir kez izin ver.
 4. Modu ilk açışında bir kez onay ver. Mac'inde `sudo` için Touch ID açıksa parmak izin yeter, değilse parolan istenir. Sonraki açışlarda hiçbir şey sorulmaz. Nedeni [İzinler](#izinler) bölümünde.
 
 Her oturumda gelsin istersen menüden **Oturum açılınca başlat**'ı işaretle.
+
+### macOS uygulamayı engellerse
+
+> Apple could not verify “Mimolid” is free of malware that may harm your Mac or compromise your privacy.
+
+Bu uyarı, Apple'ın uygulamayı incelemediğini söyler, zararlı yazılım bulunduğunu değil. Mimolid Apple onaylı (notarized) değil, çünkü bu onay ücretli bir Apple geliştirici üyeliği gerektiriyor.
+
+1. Uyarıda **Bitti**'ye (Done) bas. Çöp Sepeti'ne taşıma seçeneğine (Move to Trash) basma.
+2. **Sistem Ayarları > Gizlilik ve Güvenlik**'i aç ve en alta in.
+3. Mimolid ile ilgili mesajın yanındaki **Yine de Aç**'a (Open Anyway) bas, sonra parolan veya parmak izinle onayla.
+
+Düğmeyi görmüyorsan uygulamayı tekrar açmayı dene ve ayarlara geri dön. Bunu indirdiğin her sürüm için bir kez yaparsın. İzin vermek istemiyorsan [uygulamayı kendin derle](#kaynaktan-derleme).
 
 ## Kaynaktan derleme
 
