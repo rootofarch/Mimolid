@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds build/Mimolid.app and the release zip. Requires the Xcode Command Line Tools.
+# Builds build/Mimolid.app (Apple silicon + Intel) and the release zips. Requires the Xcode Command Line Tools.
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf build
@@ -24,4 +24,13 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 codesign --force --sign - "$APP"
 codesign --verify --strict "$APP"
 ditto -c -k --keepParent "$APP" build/Mimolid.zip
+
+# Smaller download with only the Apple silicon code
+ARM_APP="build/arm64/Mimolid.app"
+mkdir -p build/arm64
+ditto "$APP" "$ARM_APP"
+cp build/Mimolid-arm64 "$ARM_APP/Contents/MacOS/Mimolid"
+codesign --force --sign - "$ARM_APP"
+codesign --verify --strict "$ARM_APP"
+ditto -c -k --keepParent "$ARM_APP" build/Mimolid-arm64.zip
 echo "Ready: $APP"

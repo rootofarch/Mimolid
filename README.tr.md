@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/hero-tr.webp" alt="Mimolid: MacBook'un için Mac mini tarzı mod. Kapak kapalı, ekran yok, ağdan hâlâ erişilebilir."></p>
 <h1 align="center">Mimolid</h1>
 <p align="center">MacBook'un için Mac mini tarzı mod: kapak kapalı, ekran yok, ağdan hâlâ erişilebilir.</p>
-<p align="center"><a href="README.md">English</a></p>
+<p align="center"><a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip"><b>Apple silicon için indir</b></a> · <a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip">Intel veya evrensel</a> · <a href="README.md">English</a></p>
 
 ## Ne işe yarar?
 
@@ -98,7 +98,9 @@ Yeni dil eklemek için `Resources/en.lproj` klasörünü kopyala, metinleri çev
 
 macOS 13 veya üzeri gerekir. **Kullanmak için derlemen gerekmez.**
 
-1. [Releases](../../releases/latest) sayfasından `Mimolid.zip` dosyasını indirip aç.
+1. Uygulamayı indir ve zip'i aç:
+   - Apple silicon (M1 ve sonrası): [Mimolid-arm64.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip)
+   - Intel veya emin değilsen: [Mimolid.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip), ikisinde de çalışır
 2. `Mimolid.app` dosyasını Uygulamalar klasörüne taşı ve aç.
 3. Uygulama Apple onaylı (notarized) olmadığı için macOS ilk açılışı engeller. **Sistem Ayarları > Gizlilik ve Güvenlik > Yine de Aç**'ı seç.
 4. Modu ilk açışında bir kez onay ver. Mac'inde `sudo` için Touch ID açıksa parmak izin yeter, değilse parolan istenir. Sonraki açışlarda hiçbir şey sorulmaz. Nedeni [İzinler](#izinler) bölümünde.

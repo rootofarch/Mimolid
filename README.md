@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/hero-en.webp" alt="Mimolid: Mac mini-style mode for your MacBook. Lid closed, no screen, still on your network."></p>
 <h1 align="center">Mimolid</h1>
 <p align="center">Mac mini-style mode for your MacBook: lid closed, no screen, still reachable on your network.</p>
-<p align="center"><a href="README.tr.md">Türkçe</a></p>
+<p align="center"><a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip"><b>Download for Apple silicon</b></a> · <a href="https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip">Intel or universal</a> · <a href="README.tr.md">Türkçe</a></p>
 
 ## What it does
 
@@ -98,7 +98,9 @@ To add one, copy `Resources/en.lproj`, translate the strings, and add the langua
 
 Requires macOS 13 or later. **You do not need to build it yourself.**
 
-1. Download `Mimolid.zip` from [Releases](../../releases/latest) and unzip it.
+1. Download the app and unzip it:
+   - Apple silicon (M1 or later): [Mimolid-arm64.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid-arm64.zip)
+   - Intel, or if you are not sure: [Mimolid.zip](https://github.com/rootofarch/Mimolid/releases/latest/download/Mimolid.zip), which works on both
 2. Move `Mimolid.app` to Applications and open it.
 3. The app is not notarized by Apple, so macOS blocks the first launch. Go to **System Settings > Privacy & Security > Open Anyway**.
 4. Approve once when you first turn the mode on. If Touch ID for `sudo` is enabled on your Mac, your fingerprint is enough. Otherwise macOS asks for your password. After that, nothing is asked again. See [Permissions](#permissions).
