@@ -60,7 +60,7 @@ While the mode is on, the Mac stays fully awake, so anything it already shares k
 - **File Sharing**, from Macs, iPhones, iPads and PCs
 - **Your own services**, such as web servers, n8n or model servers, as long as they listen on the network and not only on `localhost`
 
-Open **Access from Other Devices** in the menu and click a service to copy its address (`ssh you@your-mac.local`). The address only works while that service is on. **Turn Sharing On or Off…** opens the Sharing settings, where you can check and change it.
+Open **Access from Other Devices** in the menu. Click **Remote Login (SSH)**, **Screen Sharing** or **File Sharing** to open its section in System Settings, where you can turn it on or off and choose who has access. Below them you can copy the matching address, such as `ssh you@your-mac.local`. An address only works while its service is on.
 
 What the app does not do:
 
@@ -82,7 +82,7 @@ Mimolid works without this step. Set it up if you want to get more out of it: yo
 **On the Mac you connect from**
 
 1. Make sure both Macs are on the same network and Mimolid is on.
-2. In the Mimolid menu on the closed MacBook, choose **Access from Other Devices > Screen Sharing** to copy its address before you close the lid.
+2. In the Mimolid menu on the closed MacBook, open **Access from Other Devices** and copy the `vnc://` address before you close the lid.
 3. In Finder, press Cmd + K, enter the address (`vnc://your-mac.local`) and sign in with that Mac's user name and password.
 
 Tips:

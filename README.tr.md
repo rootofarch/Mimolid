@@ -60,7 +60,7 @@ Mod açıkken Mac tamamen uyanık kalır. Bu yüzden paylaştığın her şey ka
 - **Dosya paylaşma:** Mac, iPhone, iPad ve PC'den
 - **Kendi servislerin:** web sunucusu, n8n veya model sunucusu gibi. Yalnızca `localhost`'u değil, ağı dinliyor olmaları gerekir.
 
-Menüdeki **Diğer cihazlardan erişim** bölümünde bir servise tıklayınca adresi kopyalanır (`ssh sen@mac-adin.local`). Adres yalnızca o servis açıkken çalışır. **Paylaşımı aç veya kapat…** Paylaşma ayarlarını açar, servisin durumunu oradan görüp değiştirebilirsin.
+Menüdeki **Diğer cihazlardan erişim** bölümünü aç. **Uzaktan oturum açma (SSH)**, **Ekran paylaşma** veya **Dosya paylaşma**'ya tıklayınca Sistem Ayarları'nda o servisin bölümü açılır, oradan açıp kapatabilir ve kimlerin erişebileceğini seçebilirsin. Altlarındaki satırlar adresi kopyalar, örneğin `ssh sen@mac-adin.local`. Adres yalnızca o servis açıkken çalışır.
 
 Uygulamanın yapmadıkları:
 
@@ -82,7 +82,7 @@ Mimolid bu adım olmadan da çalışır. Daha verimli kullanmak istersen kur: ka
 **Bağlanacağın Mac'te**
 
 1. İki Mac'in aynı ağda ve Mimolid'in açık olduğundan emin ol.
-2. Kapağı kapatmadan önce, o MacBook'taki Mimolid menüsünde **Diğer cihazlardan erişim > Ekran paylaşma**'ya tıklayıp adresi kopyala.
+2. Kapağı kapatmadan önce, o MacBook'taki Mimolid menüsünde **Diğer cihazlardan erişim** bölümünü aç ve `vnc://` ile başlayan adresi kopyala.
 3. Finder'da Cmd + K'ye bas, adresi yaz (`vnc://mac-adin.local`) ve o Mac'in kullanıcı adı ve parolasıyla gir.
 
 İpuçları:

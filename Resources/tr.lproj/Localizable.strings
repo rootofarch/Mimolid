@@ -26,8 +26,7 @@
 "access.ssh" = "Uzaktan oturum açma (SSH)";
 "access.screen" = "Ekran paylaşma";
 "access.files" = "Dosya paylaşma";
-"access.address" = "%@: adresi kopyala";
-"access.settings" = "Paylaşımı aç veya kapat…";
+"access.open" = "%@: aç veya kapat…";
 "settings.title" = "Ayarlar";
 "settings.charging" = "Yalnızca şarjdayken";
 "settings.battery" = "Düşük pil sınırı";

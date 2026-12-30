@@ -26,8 +26,7 @@
 "access.ssh" = "Sesión remota (SSH)";
 "access.screen" = "Compartir pantalla";
 "access.files" = "Compartir archivos";
-"access.address" = "%@: copiar dirección";
-"access.settings" = "Activar o desactivar el uso compartido…";
+"access.open" = "%@: activar o desactivar…";
 "settings.title" = "Ajustes";
 "settings.charging" = "Solo con el cargador conectado";
 "settings.battery" = "Límite de batería baja";

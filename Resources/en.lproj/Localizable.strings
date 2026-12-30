@@ -26,8 +26,7 @@
 "access.ssh" = "Remote Login (SSH)";
 "access.screen" = "Screen Sharing";
 "access.files" = "File Sharing";
-"access.address" = "%@: copy address";
-"access.settings" = "Turn Sharing On or Off…";
+"access.open" = "%@: turn on or off…";
 "settings.title" = "Settings";
 "settings.charging" = "Only While Charging";
 "settings.battery" = "Low-Battery Cutoff";

@@ -26,8 +26,7 @@
 "access.ssh" = "Entfernte Anmeldung (SSH)";
 "access.screen" = "Bildschirmfreigabe";
 "access.files" = "Dateifreigabe";
-"access.address" = "%@: Adresse kopieren";
-"access.settings" = "Freigaben ein- oder ausschalten …";
+"access.open" = "%@: ein- oder ausschalten …";
 "settings.title" = "Einstellungen";
 "settings.charging" = "Nur am Netzteil";
 "settings.battery" = "Grenze bei niedrigem Akkustand";

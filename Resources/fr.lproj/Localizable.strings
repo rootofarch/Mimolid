@@ -26,8 +26,7 @@
 "access.ssh" = "Session à distance (SSH)";
 "access.screen" = "Partage d’écran";
 "access.files" = "Partage de fichiers";
-"access.address" = "%@ : copier l’adresse";
-"access.settings" = "Activer ou désactiver le partage…";
+"access.open" = "%@ : activer ou désactiver…";
 "settings.title" = "Réglages";
 "settings.charging" = "Uniquement sur secteur";
 "settings.battery" = "Seuil de batterie faible";

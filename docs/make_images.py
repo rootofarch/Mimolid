@@ -18,11 +18,11 @@ ICON = base64.b64encode((ROOT / "Resources/icon.png").read_bytes()).decode()
 
 TEXT = {
     "en": {"day": ["1 day"] + [f"{n} days" for n in (2, 3, 5, 7, 14, 30)],
-           "end": "Friday, January 1 at 11:12 AM", "host": "my-macbook.local", "temp": "118°F",
+           "end": "Friday, January 1 at 11:12 AM", "host": "my-macbook.local", "temp": "118°F", "user": "you",
            "tag": "Mac mini-style mode for your MacBook",
            "sub": "Lid closed. No screen. Still on your network."},
     "tr": {"day": [f"{n} gün" for n in (1, 2, 3, 5, 7, 14, 30)],
-           "end": "1 Ocak Cuma 11:12", "host": "macbook-adim.local", "temp": "48°C",
+           "end": "1 Ocak Cuma 11:12", "host": "macbook-adim.local", "temp": "48°C", "user": "sen",
            "tag": "MacBook'un için Mac mini tarzı mod",
            "sub": "Kapak kapalı. Ekran yok. Ağdan hâlâ erişilebilir."},
 }
@@ -83,10 +83,12 @@ def main_menu(s, t, selected=None):
 
 
 def access_menu(s, t):
-    copy = lambda k: item(fill(s["access.address"], s[k]))
-    return [item(fill(s["access.copy"], t["host"])), item(fill(s["access.copy"], "192.168.1.24")), "<hr>",
-            copy("access.ssh"), copy("access.screen"), copy("access.files"), "<hr>",
-            item(s["access.settings"])]
+    toggle = lambda k: item(fill(s["access.open"], s[k]))
+    copy = lambda v: item(fill(s["access.copy"], v))
+    host = t["host"]
+    return [copy(host), copy("192.168.1.24"), "<hr>",
+            toggle("access.ssh"), toggle("access.screen"), toggle("access.files"), "<hr>",
+            copy(f"ssh {t['user']}@{host}"), copy(f"vnc://{host}"), copy(f"smb://{host}")]
 
 
 def settings_menu(s):

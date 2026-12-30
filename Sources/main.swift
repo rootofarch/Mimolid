@@ -117,13 +117,14 @@ func hasExternalDisplay() -> Bool {
 
 struct NetworkService {
     let titleKey: String
+    let settingsAnchor: String
     let address: (String) -> String
 }
 
 let networkServices = [
-    NetworkService(titleKey: "access.ssh") { "ssh \(NSUserName())@\($0)" },
-    NetworkService(titleKey: "access.screen") { "vnc://\($0)" },
-    NetworkService(titleKey: "access.files") { "smb://\($0)" }
+    NetworkService(titleKey: "access.ssh", settingsAnchor: "Services_RemoteLogin") { "ssh \(NSUserName())@\($0)" },
+    NetworkService(titleKey: "access.screen", settingsAnchor: "Services_ScreenSharing") { "vnc://\($0)" },
+    NetworkService(titleKey: "access.files", settingsAnchor: "Services_PersonalFileSharing") { "smb://\($0)" }
 ]
 
 // Bonjour name that Apple devices on the same network can resolve, e.g. my-macbook.local
@@ -412,10 +413,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let ip = localIPAddress() { addCopy(menu, L("access.copy", ip), ip) }
         menu.addItem(.separator())
         for service in networkServices {
-            addCopy(menu, L("access.address", L(service.titleKey)), service.address(host))
+            let entry = NSMenuItem(title: L("access.open", L(service.titleKey)), action: #selector(openSharingSettings(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.representedObject = service.settingsAnchor
+            menu.addItem(entry)
         }
         menu.addItem(.separator())
-        add(menu, L("access.settings"), #selector(openSharingSettings))
+        for service in networkServices {
+            let address = service.address(host)
+            addCopy(menu, L("access.copy", address), address)
+        }
         return menu
     }
 
@@ -432,10 +439,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSPasteboard.general.setString(value, forType: .string)
     }
 
-    @objc func openSharingSettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.Sharing-Settings.extension") {
-            NSWorkspace.shared.open(url)
-        }
+    // Opens the service's own section in System Settings > General > Sharing
+    @objc func openSharingSettings(_ sender: NSMenuItem) {
+        guard let anchor = sender.representedObject as? String,
+              let url = URL(string: "x-apple.systempreferences:com.apple.Sharing-Settings.extension?\(anchor)") else { return }
+        NSWorkspace.shared.open(url)
     }
 
     func dayText(_ days: Int) -> String {
