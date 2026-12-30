@@ -26,9 +26,8 @@
 "access.ssh" = "Remote Login (SSH)";
 "access.screen" = "Screen Sharing";
 "access.files" = "File Sharing";
-"access.on" = "%@: on, copy address";
-"access.off" = "%@: off, open settings…";
-"access.settings" = "Sharing Settings…";
+"access.address" = "%@: copy address";
+"access.settings" = "Turn Sharing On or Off…";
 "settings.title" = "Settings";
 "settings.charging" = "Only While Charging";
 "settings.battery" = "Low-Battery Cutoff";
@@ -40,3 +39,5 @@
 "status.paused" = "Paused: the Mac is too hot";
 "reason.battery" = "battery low";
 "error.battery" = "The battery is at or below the %ld%% cutoff. Connect the charger or choose a lower cutoff in Settings.";
+"status.temperature" = "Chip temperature: %@";
+"settings.temperature" = "Show Temperature in Menu Bar";

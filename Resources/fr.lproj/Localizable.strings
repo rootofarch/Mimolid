@@ -26,9 +26,8 @@
 "access.ssh" = "Session à distance (SSH)";
 "access.screen" = "Partage d’écran";
 "access.files" = "Partage de fichiers";
-"access.on" = "%@ : activé, copier l’adresse";
-"access.off" = "%@ : désactivé, ouvrir les réglages…";
-"access.settings" = "Réglages de partage…";
+"access.address" = "%@ : copier l’adresse";
+"access.settings" = "Activer ou désactiver le partage…";
 "settings.title" = "Réglages";
 "settings.charging" = "Uniquement sur secteur";
 "settings.battery" = "Seuil de batterie faible";
@@ -40,3 +39,5 @@
 "status.paused" = "En pause : le Mac est trop chaud";
 "reason.battery" = "batterie faible";
 "error.battery" = "La batterie a atteint le seuil de %ld %%. Branchez le chargeur ou choisissez un seuil plus bas dans les réglages.";
+"status.temperature" = "Température de la puce : %@";
+"settings.temperature" = "Afficher la température dans la barre des menus";

@@ -18,11 +18,11 @@ ICON = base64.b64encode((ROOT / "Resources/icon.png").read_bytes()).decode()
 
 TEXT = {
     "en": {"day": ["1 day"] + [f"{n} days" for n in (2, 3, 5, 7, 14, 30)],
-           "end": "Friday, January 1 at 11:12 AM", "host": "my-macbook.local",
+           "end": "Friday, January 1 at 11:12 AM", "host": "my-macbook.local", "temp": "118°F",
            "tag": "Mac mini-style mode for your MacBook",
            "sub": "Lid closed. No screen. Still on your network."},
     "tr": {"day": [f"{n} gün" for n in (1, 2, 3, 5, 7, 14, 30)],
-           "end": "1 Ocak Cuma 11:12", "host": "macbook-adim.local",
+           "end": "1 Ocak Cuma 11:12", "host": "macbook-adim.local", "temp": "48°C",
            "tag": "MacBook'un için Mac mini tarzı mod",
            "sub": "Kapak kapalı. Ekran yok. Ağdan hâlâ erişilebilir."},
 }
@@ -72,7 +72,8 @@ GLYPH = ('<svg width="20" height="17" viewBox="0 0 18 16"><rect x="1.75" y="4" w
 
 
 def main_menu(s, t, selected=None):
-    rows = [item(fill(s["status.until"], t["end"]), disabled=True), "<hr>"]
+    rows = [item(fill(s["status.until"], t["end"]), disabled=True),
+            item(fill(s["status.temperature"], t["temp"]), disabled=True), "<hr>"]
     rows += [item(d, selected=(selected == "day" and k == 2)) for k, d in enumerate(t["day"])]
     rows += [item(s["menu.custom"]), item(s["menu.forever"]), "<hr>", item(s["menu.off"]),
              item(s["access.title"], arrow=True, selected=selected == "access"),
@@ -82,23 +83,24 @@ def main_menu(s, t, selected=None):
 
 
 def access_menu(s, t):
-    on = lambda k: item(fill(s["access.on"], s[k]))
+    copy = lambda k: item(fill(s["access.address"], s[k]))
     return [item(fill(s["access.copy"], t["host"])), item(fill(s["access.copy"], "192.168.1.24")), "<hr>",
-            on("access.ssh"), on("access.screen"), item(fill(s["access.off"], s["access.files"])), "<hr>",
+            copy("access.ssh"), copy("access.screen"), copy("access.files"), "<hr>",
             item(s["access.settings"])]
 
 
 def settings_menu(s):
     return [item(s["settings.charging"]), item(s["settings.battery"], arrow=True),
-            item(s["settings.heat"], arrow=True, selected=True)]
+            item(s["settings.heat"], arrow=True, selected=True),
+            item(s["settings.temperature"], check=True)]
 
 
 def heat_menu(s):
     return [item(s["settings.heatOff"]), item(s["settings.heatHigh"]), item(s["settings.heatCritical"], check=True)]
 
 
-def shot(s, *menus):
-    badge = fill(s["badge.days"], 3)
+def shot(s, t, *menus):
+    badge = fill(s["badge.days"], 3) + " · " + t["temp"]
     return f'<div id="shot"><div class="bar">{GLYPH}{badge}</div><div class="row">{"".join(menus)}</div></div>'
 
 
@@ -131,9 +133,9 @@ def main():
             s = strings(lang)
             pages = {
                 "hero": hero(t),
-                "menu": shot(s, main_menu(s, t, "day")),
-                "access": shot(s, main_menu(s, t, "access"), menu(access_menu(s, t), 297)),
-                "settings": shot(s, main_menu(s, t, "settings"), menu(settings_menu(s), 322), menu(heat_menu(s), 372)),
+                "menu": shot(s, t, main_menu(s, t, "day")),
+                "access": shot(s, t, main_menu(s, t, "access"), menu(access_menu(s, t), 322)),
+                "settings": shot(s, t, main_menu(s, t, "settings"), menu(settings_menu(s), 347), menu(heat_menu(s), 397)),
             }
             for name, body in pages.items():
                 page.set_content(f'<html lang="{lang}"><style>{CSS}</style>{body}</html>')

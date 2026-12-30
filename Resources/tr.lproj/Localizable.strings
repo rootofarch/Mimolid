@@ -26,9 +26,8 @@
 "access.ssh" = "Uzaktan oturum açma (SSH)";
 "access.screen" = "Ekran paylaşma";
 "access.files" = "Dosya paylaşma";
-"access.on" = "%@: açık, adresi kopyala";
-"access.off" = "%@: kapalı, ayarları aç…";
-"access.settings" = "Paylaşma ayarları…";
+"access.address" = "%@: adresi kopyala";
+"access.settings" = "Paylaşımı aç veya kapat…";
 "settings.title" = "Ayarlar";
 "settings.charging" = "Yalnızca şarjdayken";
 "settings.battery" = "Düşük pil sınırı";
@@ -40,3 +39,5 @@
 "status.paused" = "Duraklatıldı: Mac çok ısındı";
 "reason.battery" = "pil azaldı";
 "error.battery" = "Pil %%%ld sınırında veya altında. Mac'i şarja tak ya da Ayarlar'dan daha düşük bir sınır seç.";
+"status.temperature" = "Çip sıcaklığı: %@";
+"settings.temperature" = "Sıcaklığı menü çubuğunda göster";
