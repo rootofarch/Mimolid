@@ -26,9 +26,7 @@
 "access.ssh" = "Entfernte Anmeldung (SSH)";
 "access.screen" = "Bildschirmfreigabe";
 "access.files" = "Dateifreigabe";
-"access.on" = "%@: ein, Adresse kopieren";
-"access.off" = "%@: aus, Einstellungen öffnen …";
-"access.settings" = "Freigabe-Einstellungen …";
+"access.open" = "%@: ein- oder ausschalten …";
 "settings.title" = "Einstellungen";
 "settings.charging" = "Nur am Netzteil";
 "settings.battery" = "Grenze bei niedrigem Akkustand";
@@ -40,3 +38,5 @@
 "status.paused" = "Pausiert: Der Mac ist zu heiß";
 "reason.battery" = "Akku schwach";
 "error.battery" = "Der Akkustand liegt bei höchstens %ld %%. Schließe das Netzteil an oder wähle in den Einstellungen eine niedrigere Grenze.";
+"status.temperature" = "Chiptemperatur: %@";
+"settings.temperature" = "Temperatur in der Menüleiste anzeigen";

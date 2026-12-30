@@ -24,7 +24,7 @@ The app lives in the menu bar.
 | Right-click | Turns on with no time limit, or turns off |
 | Left-click | Opens the menu: 1, 2, 3, 5, 7, 14 or 30 days, another duration, or no time limit |
 
-The text beside the icon shows the time left: `3d` is three days, `5h` is five hours and `∞` is no time limit.
+The text beside the icon shows the time left: `3d` is three days, `5h` is five hours and `∞` is no time limit. With **Show Temperature in Menu Bar** on, the chip temperature follows it.
 
 The mode turns itself off when:
 
@@ -43,8 +43,11 @@ If the lid is closed at that point and no external display is connected, the Mac
 | Only While Charging | Turns the mode off when the charger is unplugged. Turn it off to run on battery too. | On |
 | Low-Battery Cutoff | When running on battery, turns the mode off at 5, 10, 20, 30 or 50%. | 20% |
 | Pause When Running Hot | Lets the Mac sleep when macOS reports high or critical heat. | Critical heat only |
+| Show Temperature in Menu Bar | Shows the chip temperature next to the icon, also while the mode is off. The menu always shows it. | Off |
 
 About the heat pause: high heat has to last a minute, critical heat pauses at once. If the lid is closed, the Mac goes to sleep and usually stays asleep until you open it. The mode resumes once the Mac is awake and has cooled down. Heavy work can reach high heat in normal use, so choose **At high heat** only if you accept interruptions.
+
+About the temperature: it is the average of the chip's own sensors, updated every 15 seconds, and reading it needs no administrator rights. macOS has no public API for these sensors, so a macOS update can break it. If the sensors cannot be read, as on Intel Macs, the temperature is hidden. The heat pause does not depend on it.
 
 ## Reach it from other devices
 
@@ -57,7 +60,7 @@ While the mode is on, the Mac stays fully awake, so anything it already shares k
 - **File Sharing**, from Macs, iPhones, iPads and PCs
 - **Your own services**, such as web servers, n8n or model servers, as long as they listen on the network and not only on `localhost`
 
-Open **Access from Other Devices** in the menu to see which of the three sharing services are on. Click one to copy its address (`ssh you@your-mac.local`), or to open Sharing settings if it is off.
+Open **Access from Other Devices** in the menu. Click **Remote Login (SSH)**, **Screen Sharing** or **File Sharing** to open its section in System Settings, where you can turn it on or off and choose who has access. Below them you can copy the matching address, such as `ssh you@your-mac.local`. An address only works while its service is on.
 
 What the app does not do:
 
@@ -79,7 +82,7 @@ Mimolid works without this step. Set it up if you want to get more out of it: yo
 **On the Mac you connect from**
 
 1. Make sure both Macs are on the same network and Mimolid is on.
-2. In the Mimolid menu on the closed MacBook, choose **Access from Other Devices > Screen Sharing** to copy its address before you close the lid.
+2. In the Mimolid menu on the closed MacBook, open **Access from Other Devices** and copy the `vnc://` address before you close the lid.
 3. In Finder, press Cmd + K, enter the address (`vnc://your-mac.local`) and sign in with that Mac's user name and password.
 
 Tips:

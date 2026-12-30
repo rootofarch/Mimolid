@@ -117,14 +117,14 @@ func hasExternalDisplay() -> Bool {
 
 struct NetworkService {
     let titleKey: String
-    let port: Int
+    let settingsAnchor: String
     let address: (String) -> String
 }
 
 let networkServices = [
-    NetworkService(titleKey: "access.ssh", port: 22) { "ssh \(NSUserName())@\($0)" },
-    NetworkService(titleKey: "access.screen", port: 5900) { "vnc://\($0)" },
-    NetworkService(titleKey: "access.files", port: 445) { "smb://\($0)" }
+    NetworkService(titleKey: "access.ssh", settingsAnchor: "Services_RemoteLogin") { "ssh \(NSUserName())@\($0)" },
+    NetworkService(titleKey: "access.screen", settingsAnchor: "Services_ScreenSharing") { "vnc://\($0)" },
+    NetworkService(titleKey: "access.files", settingsAnchor: "Services_PersonalFileSharing") { "smb://\($0)" }
 ]
 
 // Bonjour name that Apple devices on the same network can resolve, e.g. my-macbook.local
@@ -149,17 +149,84 @@ func localIPAddress() -> String? {
     return nil
 }
 
-// Ports open to the network. Services bound to 127.0.0.1 only are left out.
-func listeningPorts() -> Set<Int> {
-    var ports = Set<Int>()
-    for line in run("/usr/sbin/netstat", ["-an", "-p", "tcp"]).output.split(separator: "\n") {
-        let columns = line.split(separator: " ")
-        guard columns.count >= 6, columns[5] == "LISTEN" else { continue }
-        let local = String(columns[3])
-        if local.hasPrefix("127.") || local.hasPrefix("::1.") { continue }
-        if let port = local.split(separator: ".").last.flatMap({ Int($0) }) { ports.insert(port) }
+// MARK: - Temperature
+
+// Average chip temperature in Celsius from the Apple silicon sensors, without administrator rights.
+// macOS has no public API for this, so the IOKit functions are looked up at run time.
+// Returns nil on Intel Macs and wherever the sensors cannot be read.
+final class ChipThermometer {
+    private typealias Create = @convention(c) (UnsafeRawPointer?) -> UnsafeMutableRawPointer?
+    private typealias SetMatching = @convention(c) (UnsafeRawPointer, UnsafeRawPointer) -> Int32
+    private typealias CopyServices = @convention(c) (UnsafeRawPointer) -> UnsafeMutableRawPointer?
+    private typealias CopyProperty = @convention(c) (UnsafeRawPointer, UnsafeRawPointer) -> UnsafeMutableRawPointer?
+    private typealias CopyEvent = @convention(c) (UnsafeRawPointer, Int64, Int32, Int64) -> UnsafeMutableRawPointer?
+    private typealias GetFloat = @convention(c) (UnsafeRawPointer, Int32) -> Double
+
+    private let create: Create
+    private let setMatching: SetMatching
+    private let copyServices: CopyServices
+    private let copyProperty: CopyProperty
+    private let copyEvent: CopyEvent
+    private let getFloat: GetFloat
+    private var client: UnsafeMutableRawPointer?
+
+    init?() {
+        guard let library = dlopen("/System/Library/Frameworks/IOKit.framework/IOKit", RTLD_LAZY),
+              let create = dlsym(library, "IOHIDEventSystemClientCreate"),
+              let setMatching = dlsym(library, "IOHIDEventSystemClientSetMatching"),
+              let copyServices = dlsym(library, "IOHIDEventSystemClientCopyServices"),
+              let copyProperty = dlsym(library, "IOHIDServiceClientCopyProperty"),
+              let copyEvent = dlsym(library, "IOHIDServiceClientCopyEvent"),
+              let getFloat = dlsym(library, "IOHIDEventGetFloatValue") else { return nil }
+        self.create = unsafeBitCast(create, to: Create.self)
+        self.setMatching = unsafeBitCast(setMatching, to: SetMatching.self)
+        self.copyServices = unsafeBitCast(copyServices, to: CopyServices.self)
+        self.copyProperty = unsafeBitCast(copyProperty, to: CopyProperty.self)
+        self.copyEvent = unsafeBitCast(copyEvent, to: CopyEvent.self)
+        self.getFloat = unsafeBitCast(getFloat, to: GetFloat.self)
     }
-    return ports
+
+    func celsius() -> Double? {
+        if client == nil {
+            guard let created = create(nil) else { return nil }
+            // Apple vendor page, temperature sensor usage
+            let matching = ["PrimaryUsagePage": 0xff00, "PrimaryUsage": 5] as NSDictionary
+            _ = withExtendedLifetime(matching) {
+                setMatching(created, Unmanaged.passUnretained(matching).toOpaque())
+            }
+            client = created
+        }
+        guard let client = client, let list = copyServices(client) else { return nil }
+        let services = Unmanaged<CFArray>.fromOpaque(list).takeRetainedValue()
+        let product = "Product" as NSString
+        let temperatureEvent: Int64 = 15
+        var values: [Double] = []
+        for index in 0..<CFArrayGetCount(services) {
+            guard let service = CFArrayGetValueAtIndex(services, index),
+                  let property = copyProperty(service, Unmanaged.passUnretained(product).toOpaque()) else { continue }
+            let object = Unmanaged<AnyObject>.fromOpaque(property).takeRetainedValue()
+            guard let name = object as? String, isChipSensor(name),
+                  let event = copyEvent(service, temperatureEvent, 0, 0) else { continue }
+            let value = getFloat(event, Int32(temperatureEvent << 16))
+            Unmanaged<AnyObject>.fromOpaque(event).release()
+            // Sensors that are switched off report zero or nonsense
+            if value > 0 && value < 130 { values.append(value) }
+        }
+        return values.isEmpty ? nil : values.reduce(0, +) / Double(values.count)
+    }
+
+    // Names differ between chips: "PMU tdie1" on most, "pACC MTR Temp Sensor1" on some
+    private func isChipSensor(_ name: String) -> Bool {
+        return name.contains("tdie") || name.hasPrefix("pACC MTR") || name.hasPrefix("eACC MTR")
+    }
+}
+
+// Celsius or Fahrenheit, according to the system region
+func temperatureText(_ celsius: Double) -> String {
+    let formatter = MeasurementFormatter()
+    formatter.unitStyle = .medium
+    formatter.numberFormatter.maximumFractionDigits = 0
+    return formatter.string(from: Measurement(value: celsius, unit: UnitTemperature.celsius))
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -169,11 +236,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var unpluggedSince: Date?
     var hotSince: Date?
     var paused = false
+    let thermometer = ChipThermometer()
 
     // Settings. heatLimit is a ProcessInfo.ThermalState raw value; 0 means off.
     var onlyCharging: Bool { return store.bool(forKey: "onlyCharging") }
     var batteryCutoff: Int { return store.integer(forKey: "batteryCutoff") }
     var heatLimit: Int { return store.integer(forKey: "heatLimit") }
+    var showTemperature: Bool { return store.bool(forKey: "showTemperature") }
 
     var batteryIsLow: Bool {
         guard let percent = batteryPercent() else { return false }
@@ -244,6 +313,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let status = NSMenuItem(title: statusText(), action: nil, keyEquivalent: "")
         status.isEnabled = false
         menu.addItem(status)
+        if let celsius = thermometer?.celsius() {
+            let heat = NSMenuItem(title: L("status.temperature", temperatureText(celsius)), action: nil, keyEquivalent: "")
+            heat.isEnabled = false
+            menu.addItem(heat)
+        }
         menu.addItem(.separator())
         for days in [1, 2, 3, 5, 7, 14, 30] {
             let entry = NSMenuItem(title: dayText(days), action: #selector(pickDays(_:)), keyEquivalent: "")
@@ -290,6 +364,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             (L("settings.heatCritical"), ProcessInfo.ThermalState.critical.rawValue)
         ], selected: heatLimit, action: #selector(setHeatLimit(_:)))
         menu.addItem(heat)
+
+        // Unavailable where the sensors cannot be read, such as on Intel Macs
+        let temperature = NSMenuItem(title: L("settings.temperature"), action: #selector(toggleShowTemperature), keyEquivalent: "")
+        temperature.target = self
+        temperature.state = showTemperature ? .on : .off
+        temperature.isEnabled = showTemperature || thermometer?.celsius() != nil
+        menu.addItem(temperature)
         return menu
     }
 
@@ -320,23 +401,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         tick()
     }
 
+    @objc func toggleShowTemperature() {
+        store.set(!showTemperature, forKey: "showTemperature")
+        refresh()
+    }
+
     func buildAccessMenu() -> NSMenu {
         let menu = NSMenu()
         let host = bonjourName()
         addCopy(menu, L("access.copy", host), host)
         if let ip = localIPAddress() { addCopy(menu, L("access.copy", ip), ip) }
         menu.addItem(.separator())
-        let open = listeningPorts()
         for service in networkServices {
-            let name = L(service.titleKey)
-            if open.contains(service.port) {
-                addCopy(menu, L("access.on", name), service.address(host))
-            } else {
-                add(menu, L("access.off", name), #selector(openSharingSettings))
-            }
+            let entry = NSMenuItem(title: L("access.open", L(service.titleKey)), action: #selector(openSharingSettings(_:)), keyEquivalent: "")
+            entry.target = self
+            entry.representedObject = service.settingsAnchor
+            menu.addItem(entry)
         }
         menu.addItem(.separator())
-        add(menu, L("access.settings"), #selector(openSharingSettings))
+        for service in networkServices {
+            let address = service.address(host)
+            addCopy(menu, L("access.copy", address), address)
+        }
         return menu
     }
 
@@ -353,10 +439,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSPasteboard.general.setString(value, forType: .string)
     }
 
-    @objc func openSharingSettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.Sharing-Settings.extension") {
-            NSWorkspace.shared.open(url)
-        }
+    // Opens the service's own section in System Settings > General > Sharing
+    @objc func openSharingSettings(_ sender: NSMenuItem) {
+        guard let anchor = sender.representedObject as? String,
+              let url = URL(string: "x-apple.systempreferences:com.apple.Sharing-Settings.extension?\(anchor)") else { return }
+        NSWorkspace.shared.open(url)
     }
 
     func dayText(_ days: Int) -> String {
@@ -500,7 +587,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func tick() {
-        guard active else { return }
+        guard active else {
+            if showTemperature { refresh() }
+            return
+        }
         if let end = endDate, end <= Date() {
             stop(reason: "reason.expired")
             return
@@ -535,6 +625,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             } else {
                 title = " ∞"
             }
+        }
+        if showTemperature, let celsius = thermometer?.celsius() {
+            title += (title.isEmpty ? " " : " · ") + temperatureText(celsius)
         }
         button.title = title
         button.toolTip = "Mimolid: " + statusText()

@@ -24,7 +24,7 @@ Uygulama menü çubuğunda durur.
 | Sağ tık | Süresiz açar, açıksa kapatır |
 | Sol tık | Menüyü açar: 1, 2, 3, 5, 7, 14, 30 gün, başka bir süre veya süresiz |
 
-Simgenin yanındaki yazı kalan süreyi gösterir: `3g` üç gün, `5s` beş saat, `∞` süresiz.
+Simgenin yanındaki yazı kalan süreyi gösterir: `3g` üç gün, `5s` beş saat, `∞` süresiz. **Sıcaklığı menü çubuğunda göster** açıksa yanında çip sıcaklığı da görünür.
 
 Mod şu durumlarda kendiliğinden kapanır:
 
@@ -43,8 +43,11 @@ O sırada kapak kapalıysa ve harici ekran bağlı değilse Mac uyur.
 | Yalnızca şarjdayken | Şarjdan çekince modu kapatır. Pille de çalışsın istersen bunu kapat. | Açık |
 | Düşük pil sınırı | Pille çalışırken %5, %10, %20, %30 veya %50'de modu kapatır. | %20 |
 | Isınınca duraklat | macOS yüksek veya kritik ısı bildirince Mac'in uyumasına izin verir. | Yalnızca kritik ısıda |
+| Sıcaklığı menü çubuğunda göster | Çip sıcaklığını simgenin yanında gösterir, mod kapalıyken de. Menüde her zaman görünür. | Kapalı |
 
 Isı duraklatması: yüksek ısının bir dakika sürmesi gerekir, kritik ısıda hemen duraklar. Kapak kapalıysa Mac uyur ve genellikle sen açana kadar uykuda kalır. Mac uyanık ve soğumuş olunca mod devam eder. Ağır işler normal kullanımda da yüksek ısıya ulaşabilir, bu yüzden **Yüksek ısıda** seçeneğini kesintiyi göze alıyorsan seç.
+
+Sıcaklık: çipin kendi sensörlerinin ortalamasıdır, 15 saniyede bir yenilenir ve okumak için yönetici izni gerekmez. macOS bu sensörler için herkese açık bir API sunmaz, bu yüzden bir macOS güncellemesi bunu bozabilir. Sensörler okunamazsa, örneğin Intel Mac'lerde, sıcaklık gösterilmez. Isı duraklatması buna bağlı değildir.
 
 ## Diğer cihazlardan erişim
 
@@ -57,7 +60,7 @@ Mod açıkken Mac tamamen uyanık kalır. Bu yüzden paylaştığın her şey ka
 - **Dosya paylaşma:** Mac, iPhone, iPad ve PC'den
 - **Kendi servislerin:** web sunucusu, n8n veya model sunucusu gibi. Yalnızca `localhost`'u değil, ağı dinliyor olmaları gerekir.
 
-Hangi paylaşım servisinin açık olduğunu menüdeki **Diğer cihazlardan erişim** bölümünde görürsün. Açık olana tıklarsan adresini kopyalar (`ssh sen@mac-adin.local`), kapalı olana tıklarsan Paylaşma ayarlarını açar.
+Menüdeki **Diğer cihazlardan erişim** bölümünü aç. **Uzaktan oturum açma (SSH)**, **Ekran paylaşma** veya **Dosya paylaşma**'ya tıklayınca Sistem Ayarları'nda o servisin bölümü açılır, oradan açıp kapatabilir ve kimlerin erişebileceğini seçebilirsin. Altlarındaki satırlar adresi kopyalar, örneğin `ssh sen@mac-adin.local`. Adres yalnızca o servis açıkken çalışır.
 
 Uygulamanın yapmadıkları:
 
@@ -79,7 +82,7 @@ Mimolid bu adım olmadan da çalışır. Daha verimli kullanmak istersen kur: ka
 **Bağlanacağın Mac'te**
 
 1. İki Mac'in aynı ağda ve Mimolid'in açık olduğundan emin ol.
-2. Kapağı kapatmadan önce, o MacBook'taki Mimolid menüsünde **Diğer cihazlardan erişim > Ekran paylaşma**'ya tıklayıp adresi kopyala.
+2. Kapağı kapatmadan önce, o MacBook'taki Mimolid menüsünde **Diğer cihazlardan erişim** bölümünü aç ve `vnc://` ile başlayan adresi kopyala.
 3. Finder'da Cmd + K'ye bas, adresi yaz (`vnc://mac-adin.local`) ve o Mac'in kullanıcı adı ve parolasıyla gir.
 
 İpuçları:
